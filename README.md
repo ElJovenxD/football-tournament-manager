@@ -103,3 +103,9 @@ adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
 El tráfico HTTP sin cifrar solo está permitido en compilaciones debug. Producción debe usar HTTPS.
+
+## URLs desplegadas
+
+- Frontend: https://football-tournament-manager-alpha.vercel.app
+- Backend: https://football-tournament-manager-api.onrender.com
+- Salud del backend: https://football-tournament-manager-api.onrender.com/api/health
