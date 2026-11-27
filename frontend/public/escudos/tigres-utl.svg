@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" role="img" aria-label="Tigres UTL">
+  <rect width="200" height="220" fill="#c65a1e"/>
+  <path d="M0 0h200v220H0z" fill="#171b17" opacity="0.08"/>
+  <g fill="#171b17" opacity="0.92">
+    <path d="M-24 28 46 8l14 46-70 20z"/>
+    <path d="M154-6l70 24-16 48-70-24z"/>
+    <path d="M-30 168l78-22 12 44-78 22z"/>
+    <path d="M144 158l80 22-12 44-80-22z"/>
+  </g>
+  <circle cx="100" cy="110" r="58" fill="#f3f0e7"/>
+  <circle cx="100" cy="110" r="49" fill="#c65a1e"/>
+  <text x="100" y="134" text-anchor="middle" font-family="Arial Narrow, Impact, sans-serif" font-size="64" font-weight="900" letter-spacing="1" fill="#171b17">TU</text>
+</svg>

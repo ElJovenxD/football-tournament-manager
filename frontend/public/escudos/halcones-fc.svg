@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" role="img" aria-label="Halcones FC">
+  <rect width="200" height="220" fill="#1c5d99"/>
+  <path d="M0 220 100 80l100 140z" fill="#0b2b4a"/>
+  <path d="M24 140 100 56l76 84-14 14-62-66-62 66z" fill="#f3f0e7"/>
+  <path d="M50 164 100 112l50 52-12 12-38-38-38 38z" fill="#d9b44a" opacity="0.95"/>
+  <text x="100" y="204" text-anchor="middle" font-family="Arial Narrow, Impact, sans-serif" font-size="40" font-weight="900" letter-spacing="4" fill="#f3f0e7">HF</text>
+</svg>

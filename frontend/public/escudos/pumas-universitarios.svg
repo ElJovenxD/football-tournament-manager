@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" role="img" aria-label="Pumas Universitarios">
+  <rect width="200" height="220" fill="#0b2b4a"/>
+  <path d="M100 18l64 35v64c0 38-26 61-64 84-38-23-64-46-64-84V53z" fill="#d9b44a"/>
+  <path d="M100 34l48 26v56c0 29-20 47-48 65-28-18-48-36-48-65V60z" fill="#0b2b4a"/>
+  <g fill="#d9b44a">
+    <path d="M82 90 64 74l18 2zM118 90l18-16-18 2z"/>
+    <circle cx="87" cy="101" r="4"/>
+    <circle cx="113" cy="101" r="4"/>
+    <path d="M90 116h20l-10 15z"/>
+  </g>
+  <rect x="54" y="172" width="92" height="28" rx="2" fill="#d9b44a"/>
+  <text x="100" y="194" text-anchor="middle" font-family="Arial Narrow, Impact, sans-serif" font-size="32" font-weight="900" letter-spacing="3" fill="#0b2b4a">PU</text>
+</svg>

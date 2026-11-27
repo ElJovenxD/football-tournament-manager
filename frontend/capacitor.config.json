@@ -1,0 +1,13 @@
+{
+  "appId": "com.footballtournament.manager",
+  "appName": "Football Tournament Manager",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}

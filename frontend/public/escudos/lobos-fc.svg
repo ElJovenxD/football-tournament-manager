@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" role="img" aria-label="Lobos FC">
+  <rect width="200" height="220" fill="#4a4f56"/>
+  <path d="M0 150 100 54l100 96v70H0z" fill="#a63a32"/>
+  <path d="M40 72 68 24l22 36zM160 72l-28-48-22 36z" fill="#f3f0e7"/>
+  <circle cx="100" cy="116" r="48" fill="#4a4f56"/>
+  <path d="M76 110l18 12-18 12zM124 110l-18 12 18 12z" fill="#f3f0e7"/>
+  <path d="M88 138h24l-12 16z" fill="#a63a32"/>
+  <text x="100" y="196" text-anchor="middle" font-family="Arial Narrow, Impact, sans-serif" font-size="52" font-weight="900" letter-spacing="2" fill="#f3f0e7">LF</text>
+</svg>

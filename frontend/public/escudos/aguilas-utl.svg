@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" role="img" aria-label="Águilas UTL">
+  <rect width="200" height="220" fill="#122a4d"/>
+  <path d="M0 0h200v34H0z" fill="#0a1c36"/>
+  <path d="M18 64 100 24l82 40-13 19-69-33-69 33z" fill="#d7a93b"/>
+  <path d="M30 112l70-34 70 34-10 20-60-29-60 29z" fill="#f3f0e7" opacity="0.9"/>
+  <path d="M46 160l54-28 54 28-9 17-45-23-45 23z" fill="#d7a93b" opacity="0.55"/>
+  <text x="100" y="196" text-anchor="middle" font-family="Arial Narrow, Impact, sans-serif" font-size="58" font-weight="900" letter-spacing="2" fill="#d7a93b">AU</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" role="img" aria-label="Guerreros FC">
+  <rect width="200" height="220" fill="#6b1f2a"/>
+  <path d="M100 18 180 58v70c0 40-30 62-80 82-50-20-80-42-80-82V58z" fill="#c9a24a"/>
+  <path d="M100 34 162 64v62c0 30-23 49-62 67-39-18-62-37-62-67V64z" fill="#6b1f2a"/>
+  <path d="M72 82l28 20 28-20v16l-28 20-28-20z" fill="#c9a24a"/>
+  <path d="M92 118h16v46H92z" fill="#c9a24a"/>
+  <text x="100" y="198" text-anchor="middle" font-family="Arial Narrow, Impact, sans-serif" font-size="42" font-weight="900" letter-spacing="3" fill="#f3f0e7">GF</text>
+</svg>
