@@ -32,6 +32,8 @@ Backend (`.env`):
 MONGODB_URI='mongodb+srv://USUARIO:CONTRASENA@cluster.mongodb.net/football_tournament_db?retryWrites=true&w=majority'
 MONGODB_DATABASE=football_tournament_db
 CORS_ALLOWED_ORIGINS='http://localhost:5173,https://localhost,http://localhost,capacitor://localhost,https://*.vercel.app'
+APP_AUTH_USERNAME='USUARIO_ADMIN'
+APP_AUTH_PASSWORD='CONTRASENA_ADMIN'
 ```
 
 Frontend web/Android (`frontend/.env.development`, `frontend/.env.production` o variable de compilación):
@@ -41,6 +43,12 @@ VITE_API_URL=http://localhost:8081/api
 ```
 
 No subir los archivos `.env` reales al repositorio.
+
+## Acceso al panel
+
+El panel requiere autenticación Basic. Las credenciales se configuran con las variables de entorno `APP_AUTH_USERNAME` y `APP_AUTH_PASSWORD`; no se guardan en el repositorio.
+
+La sesión se conserva en `sessionStorage`, por lo que se cierra al cerrar la pestaña o la aplicación.
 
 ## Despliegue en Render
 

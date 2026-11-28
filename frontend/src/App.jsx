@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import './App.css'
-import { api, API_URL } from './api'
+import { api, API_URL, clearAuth, getStoredAuth, login as loginRequest } from './api'
 import Icon from './components/Icon'
+import LoginScreen from './components/LoginScreen'
 import Toast from './components/Toast'
 import Dashboard from './pages/Dashboard'
 import EquiposPage from './pages/EquiposPage'
@@ -39,6 +40,7 @@ const sectionTitles = {
 
 export default function App() {
   const [active, setActive] = useState('dashboard')
+  const [auth, setAuth] = useState(() => getStoredAuth())
   const [data, setData] = useState(emptyData)
   const [health, setHealth] = useState(null)
   const [status, setStatus] = useState('checking')
@@ -70,6 +72,14 @@ export default function App() {
       setStatus('up')
       setFatalError(null)
     } catch (error) {
+      if (error.status === 401) {
+        clearAuth()
+        setAuth(null)
+        setFatalError(null)
+        setStatus('checking')
+        if (!silent) setLoading(false)
+        return
+      }
       setStatus('down')
       if (!silent) setFatalError(error.message)
     } finally {
@@ -78,13 +88,32 @@ export default function App() {
   }, [])
 
   useEffect(() => {
+    if (!auth) return
     // eslint-disable-next-line react-hooks/set-state-in-effect -- carga inicial de datos remotos
     loadAll()
-  }, [loadAll])
+  }, [auth, loadAll])
 
   const refresh = () => {
     setLoading(true)
     loadAll()
+  }
+
+  const handleLogin = async (username, password) => {
+    const authData = await loginRequest(username, password)
+    setLoading(true)
+    setFatalError(null)
+    setAuth(authData)
+  }
+
+  const handleLogout = () => {
+    clearAuth()
+    setAuth(null)
+    setData(emptyData)
+    setHealth(null)
+    setStatus('checking')
+    setFatalError(null)
+    setLoading(false)
+    setActive('dashboard')
   }
 
   const handleSave = useCallback(
@@ -149,6 +178,10 @@ export default function App() {
       default:
         return <Dashboard data={data} onNavigate={setActive} />
     }
+  }
+
+  if (!auth) {
+    return <LoginScreen onLogin={handleLogin} />
   }
 
   return (
@@ -235,9 +268,17 @@ export default function App() {
               <i />
               {status === 'up' ? 'Atlas en línea' : status === 'checking' ? 'Conectando' : 'Sin conexión'}
             </span>
+            <span className="topbar-user">
+              <Icon name="user" size={15} />
+              {auth.username}
+            </span>
             <button type="button" className="button ghost small" onClick={refresh} disabled={loading}>
               <Icon name="refresh" size={15} className={loading ? 'spin' : ''} />
               Actualizar
+            </button>
+            <button type="button" className="button quiet small topbar-logout" onClick={handleLogout}>
+              <Icon name="logOut" size={15} />
+              Salir
             </button>
           </div>
         </header>

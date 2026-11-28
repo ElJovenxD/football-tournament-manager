@@ -1,6 +1,11 @@
 #!/usr/bin/env node
 
 const API_URL = (process.env.API_URL || 'http://localhost:8081/api').replace(/\/$/, '')
+const AUTH_USERNAME = process.env.APP_AUTH_USERNAME || process.env.API_AUTH_USERNAME
+const AUTH_PASSWORD = process.env.APP_AUTH_PASSWORD || process.env.API_AUTH_PASSWORD
+const AUTH_HEADER = AUTH_USERNAME && AUTH_PASSWORD
+  ? `Basic ${Buffer.from(`${AUTH_USERNAME}:${AUTH_PASSWORD}`).toString('base64')}`
+  : null
 
 const TEAM_CRESTS = {
   'León FC': '/escudos/leon-fc.svg',
@@ -79,9 +84,13 @@ const ROUNDS = [
 async function request(path, { method = 'GET', body } = {}) {
   let response
   try {
+    const headers = {}
+    if (body) headers['Content-Type'] = 'application/json'
+    if (AUTH_HEADER) headers.Authorization = AUTH_HEADER
+
     response = await fetch(`${API_URL}${path}`, {
       method,
-      headers: body ? { 'Content-Type': 'application/json' } : undefined,
+      headers,
       body: body ? JSON.stringify(body) : undefined,
     })
   } catch (error) {

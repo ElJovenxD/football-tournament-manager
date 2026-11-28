@@ -7,7 +7,7 @@ import Icon from '../components/Icon'
 import Modal from '../components/Modal'
 import PageHeader from '../components/PageHeader'
 import StatStrip from '../components/StatStrip'
-import { initials, toNumber } from '../utils/format'
+import { initials, normalizeText, toNumber } from '../utils/format'
 
 const emptyForm = {
   nombre: '',
@@ -27,15 +27,30 @@ export default function JugadoresPage({ data, onSave, onDelete }) {
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [deleting, setDeleting] = useState(false)
   const [filterEquipo, setFilterEquipo] = useState('')
+  const [search, setSearch] = useState('')
 
   const equiposPorId = useMemo(
     () => Object.fromEntries(data.equipos.map((equipo) => [equipo.id, equipo])),
     [data.equipos],
   )
 
-  const jugadores = filterEquipo
-    ? data.jugadores.filter((jugador) => jugador.equipoId === filterEquipo)
-    : data.jugadores
+  const term = normalizeText(search)
+
+  const jugadores = useMemo(() => {
+    return data.jugadores.filter((jugador) => {
+      if (filterEquipo && jugador.equipoId !== filterEquipo) return false
+      if (!term) return true
+
+      const equipo = equiposPorId[jugador.equipoId]
+      return [
+        jugador.nombre,
+        jugador.posicion,
+        jugador.numeroCamiseta,
+        equipo?.nombre,
+        equipo?.ciudad,
+      ].some((value) => normalizeText(value).includes(term))
+    })
+  }, [data.jugadores, equiposPorId, filterEquipo, term])
 
   const edades = data.jugadores.map((jugador) => jugador.edad).filter((edad) => typeof edad === 'number')
   const edadPromedio = edades.length ? (edades.reduce((total, edad) => total + edad, 0) / edades.length).toFixed(0) : '—'
@@ -109,6 +124,20 @@ export default function JugadoresPage({ data, onSave, onDelete }) {
         description="Perfiles, dorsales, posiciones y club de cada futbolista registrado."
         actions={
           <>
+            <div className="search-field">
+              <Icon name="search" size={16} />
+              <input
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="Buscar jugador, equipo, dorsal…"
+                aria-label="Buscar jugadores"
+              />
+              {search ? (
+                <button type="button" className="search-clear" onClick={() => setSearch('')} aria-label="Limpiar búsqueda">
+                  <Icon name="close" size={14} />
+                </button>
+              ) : null}
+            </div>
             <select className="compact-select" value={filterEquipo} onChange={(event) => setFilterEquipo(event.target.value)} aria-label="Filtrar por equipo">
               <option value="">Todos los equipos</option>
               {data.equipos.map((equipo) => (
@@ -142,13 +171,23 @@ export default function JugadoresPage({ data, onSave, onDelete }) {
       ) : jugadores.length === 0 ? (
         <section className="panel">
           <EmptyState
-            icon="users"
-            title={filterEquipo ? 'Este equipo no tiene jugadores' : 'Todavía no hay jugadores'}
-            message="Registra jugadores para completar las plantillas de los equipos."
+            icon={search ? 'search' : 'users'}
+            title={search ? 'Sin coincidencias' : filterEquipo ? 'Este equipo no tiene jugadores' : 'Todavía no hay jugadores'}
+            message={
+              search
+                ? `No encontramos jugadores que coincidan con “${search}”.`
+                : 'Registra jugadores para completar las plantillas de los equipos.'
+            }
             action={
-              <button type="button" className="button primary small" onClick={openCreate}>
-                Registrar jugador
-              </button>
+              search ? (
+                <button type="button" className="button outline small" onClick={() => setSearch('')}>
+                  Limpiar búsqueda
+                </button>
+              ) : (
+                <button type="button" className="button primary small" onClick={openCreate}>
+                  Registrar jugador
+                </button>
+              )
             }
           />
         </section>

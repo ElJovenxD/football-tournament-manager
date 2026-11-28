@@ -1,20 +1,49 @@
 const LOCAL_API_URL = 'http://localhost:8081/api'
 const configuredApiUrl = import.meta.env.VITE_API_URL?.trim()
 const API_URL = (configuredApiUrl || (import.meta.env.DEV ? LOCAL_API_URL : '')).replace(/\/$/, '')
+const AUTH_STORAGE_KEY = 'ftm.auth'
 
-async function request(path, { method = 'GET', body } = {}) {
+function encodeBasic(username, password) {
+  return btoa(unescape(encodeURIComponent(`${username}:${password}`)))
+}
+
+export function getStoredAuth() {
+  try {
+    const raw = sessionStorage.getItem(AUTH_STORAGE_KEY)
+    return raw ? JSON.parse(raw) : null
+  } catch {
+    return null
+  }
+}
+
+export function clearAuth() {
+  sessionStorage.removeItem(AUTH_STORAGE_KEY)
+}
+
+function saveAuth(auth) {
+  sessionStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(auth))
+}
+
+async function request(path, { method = 'GET', body, token } = {}) {
   if (!API_URL) {
     throw new Error(
       'No se configuró VITE_API_URL. Define la URL HTTPS pública del backend antes de compilar la aplicación Android.',
     )
   }
 
+  const auth = getStoredAuth()
+  const basicToken = token || auth?.token
+  const headers = {}
+
+  if (body) headers['Content-Type'] = 'application/json'
+  if (basicToken) headers.Authorization = `Basic ${basicToken}`
+
   let response
 
   try {
     response = await fetch(`${API_URL}${path}`, {
       method,
-      headers: body ? { 'Content-Type': 'application/json' } : undefined,
+      headers,
       body: body ? JSON.stringify(body) : undefined,
     })
   } catch {
@@ -46,6 +75,14 @@ async function request(path, { method = 'GET', body } = {}) {
   }
 
   return data
+}
+
+export async function login(username, password) {
+  const token = encodeBasic(username, password)
+  const data = await request('/auth/login', { token })
+  const auth = { username: data?.username || username, token }
+  saveAuth(auth)
+  return auth
 }
 
 export const api = {
